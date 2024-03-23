@@ -143,7 +143,7 @@ paths:
       tags:
         - indexer
       summary: Delete an Indexed Manifest
-      description: Given a Manifest's content addressable hash, any data related to it will be removed it it exists.
+      description: Given a Manifest's content addressable hash, any data related to it will be removed if it exists.
     get:
       operationId: GetIndexReport
       responses:

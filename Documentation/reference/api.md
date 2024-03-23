@@ -375,7 +375,7 @@ fetch('/indexer/api/v1/index_report/{digest}',
 
 `DELETE /indexer/api/v1/index_report/{digest}`
 
-Given a Manifest's content addressable hash, any data related to it will be removed it it exists.
+Given a Manifest's content addressable hash, any data related to it will be removed if it exists.
 
 <h3 id="delete-an-indexed-manifest-parameters">Parameters</h3>
 
