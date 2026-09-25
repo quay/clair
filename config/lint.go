@@ -2,7 +2,6 @@ package config
 
 import (
 	"errors"
-	"strings"
 )
 
 // Lint runs lints on the provided Config.
@@ -31,24 +30,35 @@ type linter interface {
 // Users can treat them like errors and use the sentinel values exported by this
 // package.
 type Warning struct {
+	// Should have "inner" XOR "msg" populated.
 	inner error
-	path  string // json-schema style path
 	msg   string
+	path  string // json-schema style path
 }
 
-// Should have inner xor msg
+// AppendText implements [encoding.TextAppender].
+func (w Warning) AppendText(b []byte) ([]byte, error) {
+	if w.inner != nil {
+		b = append(b, w.inner.Error()...)
+	} else {
+		b = append(b, w.msg...)
+	}
+	b = append(b, " (at "...)
+	b = append(b, w.path...)
+	b = append(b, ')')
+	return b, nil
+}
+
+// MarshalText implements [encoding.TextMarshaler].
+//
+// Prefer using [Warning.AppendText].
+func (w Warning) MarshalText() ([]byte, error) {
+	return w.AppendText(nil)
+}
 
 func (w *Warning) Error() string {
-	var b strings.Builder
-	if w.inner != nil {
-		b.WriteString(w.inner.Error())
-	} else {
-		b.WriteString(w.msg)
-	}
-	b.WriteString(" (at ")
-	b.WriteString(w.path)
-	b.WriteRune(')')
-	return b.String()
+	b, _ := w.AppendText(nil)
+	return string(b)
 }
 
 func (w *Warning) Unwrap() error { return w.inner }
