@@ -2,6 +2,7 @@ package auth
 
 import (
 	"context"
+	"encoding/base64"
 	"log/slog"
 	"net/http"
 	"time"
@@ -31,6 +32,15 @@ func (p *PSK) Check(ctx context.Context, r *http.Request) bool {
 	wt, ok := fromHeader(r)
 	if !ok {
 		slog.DebugContext(ctx, "failed to retrieve jwt from header")
+		return false
+	}
+	// Hack for GHSA-vvm8-gf78-28g4/CVE-2026-116586: prevent large inputs.
+	//
+	// What's "large"? Let's just say 4 KiB.
+	// This should be a sufficient mitigation between this check and the fact
+	// that Clair isn't designed to be exposed to arbitrary clients.
+	if size := base64.StdEncoding.DecodedLen(len(wt)); size > 4096 {
+		slog.DebugContext(ctx, "jwt in header too large", "size", size)
 		return false
 	}
 	tok, err := jwt.ParseSigned(wt)
