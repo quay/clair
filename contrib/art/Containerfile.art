@@ -1,4 +1,4 @@
-FROM registry.redhat.io/ubi9/go-toolset:1.25 AS build
+FROM registry.redhat.io/ubi9/go-toolset:1.26 AS build
 
 WORKDIR /app
 COPY . .
