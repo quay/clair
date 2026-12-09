@@ -117,8 +117,8 @@ github.com/prometheus/procfs v0.23.0 h1:ad+S6FTkzwaMgacKLM5h6bNKExS+DMH0YiUwXItH
 github.com/prometheus/procfs v0.23.0/go.mod h1:3AVXO0FqLafyYFU/V/IQRZlC8Rgqz8Dm/x6pKLK+RIk=
 github.com/quay/clair/config v1.4.3 h1:ZrvqKJrAR2Noyl1XcMl9oOucdMJsdjGzqQqT/rzxb50=
 github.com/quay/clair/config v1.4.3/go.mod h1:MyYm2qGw55+I598zEpwpFFmBq1jp5NLIhBhCigv6tRM=
-github.com/quay/claircore v1.6.3 h1:Eu+eHEBV8vQgQsQEM0vxycWDWv4FTjKbtIPW9xFvnpg=
-github.com/quay/claircore v1.6.3/go.mod h1:2yM47k1Jo7GebqwwFnTS/HvZyIOz5vre8pxqIjhc1KM=
+github.com/quay/claircore v1.6.5 h1:SlvpnG9R3TD0FIpSTc+OiqEX7F+xZxH3uI2LBgGUyNs=
+github.com/quay/claircore v1.6.5/go.mod h1:aapAL4dTyVofF1TAjJiW1ZUtcpWN0ZCBbHbXu/msCTk=
 github.com/quay/claircore/toolkit v1.0.0/go.mod h1:3ELtgf92x7o1JCTSKVOAqhcnCTXc4s5qiGaEDx62i20=
 github.com/quay/claircore/toolkit v1.7.0 h1:flobJ7hTofiArNSBs1SKq8vDZ9h57dW02RxLyYn+bMw=
 github.com/quay/claircore/toolkit v1.7.0/go.mod h1:1AzB56krwmcpGUak0hAOVbSrtzGywDQu5OTooDlKcb0=
