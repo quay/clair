@@ -271,14 +271,12 @@ or a libpq connection string (e.g.,
 `user=pqgotest dbname=pqgotest sslmode=verify-full`).
 
 #### `$.matcher.max_conn_pool`
-A positive integer limiting the database connection pool size.
+Deprecated: this parameter is ignored.
 
-Clair allows for a custom connection pool size.
-This number will directly set how many active database
-connections are allowed concurrently.
-
-This parameter will be ignored in a future version.
-Users should configure this through the connection string.
+Configure the connection pool size through the connection string instead,
+using the `pool_max_conns` parameter.
+See [pgxpool.ParseConfig](https://pkg.go.dev/github.com/jackc/pgx/v5/pgxpool#ParseConfig)
+for the other pool settings.
 
 #### `$.matcher.indexer_addr`
 A string in `<host>:<port>` format where `<host>` can be an empty string.

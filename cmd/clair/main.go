@@ -75,10 +75,7 @@ func main() {
 		bail("failed to set up logging", "reason", err)
 	}
 	slog.InfoContext(ctx, "starting", "version", cmd.Version)
-	if len(ws) != 0 {
-		slog.InfoContext(ctx, "configuration lints",
-			"lint", ws)
-	}
+	logLints(ctx, ws)
 	auto.PrintLogs(ctx)
 	if cpu, mem := flags.CPUProfile != "", flags.MemProfile != ""; cpu || mem {
 		slog.InfoContext(ctx, "profiling enabled", "cpu", cpu, "mem", mem)
@@ -157,6 +154,16 @@ func serveAPI(ctx context.Context, cfg *config.Config) func() error {
 			return srv.Shutdown(ctx)
 		})
 		return eg.Wait()
+	}
+}
+
+// logLints reports each configuration lint as its own warning.
+//
+// The Warning type only has unexported fields, so it has to be passed as an
+// error for the handler to print its message and path.
+func logLints(ctx context.Context, ws []config.Warning) {
+	for i := range ws {
+		slog.WarnContext(ctx, "configuration lint", "lint", &ws[i])
 	}
 }
 
