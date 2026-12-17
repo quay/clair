@@ -125,7 +125,7 @@ func (m *Matcher) lint() (ws []Warning, err error) {
 	if m.MaxConnPool != 0 {
 		ws = append(ws, Warning{
 			path: ".max_conn_pool",
-			msg:  "this parameter will be ignored in a future release",
+			msg:  "this parameter is ignored: set \"pool_max_conns\" in the connection string instead",
 		})
 	}
 
