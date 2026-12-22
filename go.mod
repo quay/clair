@@ -14,7 +14,7 @@ require (
 	github.com/jackc/pgx/v5 v5.13.0
 	github.com/klauspost/compress v1.20.5
 	github.com/prometheus/client_golang v1.25.0
-	github.com/quay/clair/config v1.4.3
+	github.com/quay/clair/config v1.4.4
 	github.com/quay/claircore v1.6.3
 	github.com/quay/claircore/toolkit v1.7.0
 	github.com/quay/zlog/v2 v2.1.1
