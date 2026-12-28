@@ -425,7 +425,7 @@ def operation_metadata: # Slipstream some metadata into response objects.
     },
     DeleteManifest: {
       summary: "Delete an Indexed Manifest",
-      description: "Given a Manifest's content addressable hash, any data related to it will be removed it it exists.",
+      description: "Given a Manifest's content addressable hash, any data related to it will be removed if it exists.",
     },
     DeleteManifests: {
       summary: "Delete Indexed Manifests",
