@@ -211,8 +211,9 @@ func (c *HTTP) updateOperations(ctx context.Context, req *http.Request, cache *u
 		// to cache
 		if v := res.Header.Get("etag"); v != "" && !strings.HasPrefix(v, "W/") {
 			cache.Set(m, v)
+			return cache.Copy(), nil
 		}
-		return cache.Copy(), nil
+		return m, nil
 	case http.StatusNotModified:
 		return cache.Copy(), nil
 	default:

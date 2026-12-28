@@ -137,6 +137,46 @@ func TestDiffer(t *testing.T) {
 			})
 		})
 
+		// NoEtag confirms that a response without an etag is returned as-is,
+		// instead of whatever an earlier response left in the cache.
+		t.Run("NoEtag", func(t *testing.T) {
+			t.Parallel()
+			want := map[string][]driver.UpdateOperation{
+				"test-updater": {{Ref: uuid.New(), Updater: "test-updater"}},
+			}
+			// Like Clair, omit the etag if there are no operations of a kind.
+			srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				uos := map[string][]driver.UpdateOperation{}
+				if r.URL.Query().Get("kind") == string(driver.VulnerabilityKind) {
+					w.Header().Set("etag", `"v1"`)
+					uos = want
+				}
+				if err := json.NewEncoder(w).Encode(uos); err != nil {
+					t.Error(err)
+				}
+			}))
+			defer srv.Close()
+			c, err := client.NewHTTP(ctx, client.WithAddr(srv.URL))
+			if err != nil {
+				t.Fatal(err)
+			}
+
+			got, err := c.LatestUpdateOperations(ctx, driver.VulnerabilityKind)
+			if err != nil {
+				t.Error(err)
+			}
+			if !cmp.Equal(got, want) {
+				t.Error(cmp.Diff(got, want))
+			}
+			got, err = c.LatestUpdateOperations(ctx, driver.EnrichmentKind)
+			if err != nil {
+				t.Error(err)
+			}
+			if len(got) != 0 {
+				t.Errorf("got: %v, want: no update operations", got)
+			}
+		})
+
 		t.Run("Diff", func(t *testing.T) {
 			t.Parallel()
 			// Create two refs and a delta between them.
