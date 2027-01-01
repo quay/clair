@@ -120,7 +120,7 @@ func (d *Delivery) do(ctx context.Context, nID uuid.UUID) error {
 	// deliver the notification
 	err := d.Deliverer.Deliver(ctx, nID)
 	if err != nil {
-		var dErr clairerror.ErrDeliveryFailed
+		var dErr *clairerror.ErrDeliveryFailed
 		if errors.As(err, &dErr) {
 			// OK for this to fail, notification will stay in Created status.
 			// store is failing, lets back off it tho until next tick.
