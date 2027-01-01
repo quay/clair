@@ -85,6 +85,10 @@ func parseAccept(h string) ([]accept, map[string]struct{}) {
 				nok[t] = struct{}{}
 				continue
 			}
+			if qv == 0 {
+				nok[t] = struct{}{}
+				continue
+			}
 			a.Q = qv
 		}
 		ret = append(ret, a)

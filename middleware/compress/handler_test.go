@@ -178,6 +178,18 @@ func TestCompressor(t *testing.T) {
 			Status: http.StatusOK,
 		},
 		{
+			Name:   "QualityZero",
+			Enc:    `gzip;q=0.0, identity`,
+			Mk:     func(r io.Reader) (io.ReadCloser, error) { return io.NopCloser(r), nil },
+			Status: http.StatusOK,
+		},
+		{
+			Name:   "QualityZeroWildcard",
+			Enc:    `gzip;q=0.000, *;q=0`,
+			Mk:     func(r io.Reader) (io.ReadCloser, error) { return gzip.NewReader(r) },
+			Status: http.StatusUnsupportedMediaType,
+		},
+		{
 			Name:   "Unacceptable",
 			Enc:    `test, *;q=0`,
 			Status: http.StatusUnsupportedMediaType,
