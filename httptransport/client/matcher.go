@@ -102,10 +102,10 @@ func (c *HTTP) DeleteUpdateOperations(ctx context.Context, ref ...uuid.UUID) (in
 					errs[i] = err
 					return
 				}
-				defer res.Body.Close()
 				if got, want := res.StatusCode, http.StatusOK; got != want {
 					errs[i] = fmt.Errorf("%v: unexpected status: %s", u.Path, res.Status)
 				}
+				_ = res.Body.Close()
 			}
 		}()
 	}
